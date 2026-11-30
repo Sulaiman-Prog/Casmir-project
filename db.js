@@ -5,9 +5,10 @@ import { dirname, join } from 'node:path';
 import { mkdirSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-mkdirSync(join(__dirname, 'data'), { recursive: true });
+const dataDir = process.env.VERCEL ? '/tmp' : join(__dirname, 'data');
+mkdirSync(dataDir, { recursive: true });
 
-export const db = new DatabaseSync(join(__dirname, 'data', 'charity.db'));
+export const db = new DatabaseSync(join(dataDir, 'charity.db'));
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS sessions (

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Split Test Analytics — GiveU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="dash-header">
+    <div>
+      <div class="brand"><span class="brand-mark">◈</span> GiveU <span class="sep">/</span> Analysis &amp; Decision Support</div>
+      <h1 id="campaign-title">Split Test Results</h1>
+      <p class="dash-sub">Optimizing emotional visual design in an online charity campaign using split testing (A/B testing)</p>
+    </div>
+    <a class="back-link" href="/">← View campaign</a>
+  </header>
+
+  <main class="dash">
+    <!-- Verdict -->
+    <section id="verdict" class="verdict">
+      <div class="verdict-loading">Computing results…</div>
+    </section>
+
+    <!-- KPI cards -->
+    <section class="kpi-row" id="kpi-row"></section>
+
+    <!-- Variant comparison table -->
+    <section class="card">
+      <h2>Variant comparison</h2>
+      <p class="card-note">Control (A) vs. emotional design (B) across the funnel. Winner of each metric is highlighted.</p>
+      <div class="table-wrap"><table id="compare-table"></table></div>
+    </section>
+
+    <!-- Charts -->
+    <section class="chart-grid">
+      <div class="card">
+        <h2>Conversion rate by variant</h2>
+        <p class="card-note">Share of visitors who completed a donation.</p>
+        <canvas id="convChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Conversion funnel</h2>
+        <p class="card-note">Visitors → engaged → started → donated.</p>
+        <canvas id="funnelChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Donations over time</h2>
+        <p class="card-note">Daily completed donations per variant.</p>
+        <canvas id="trendChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Average donation &amp; total raised</h2>
+        <p class="card-note">Gift size and money raised per variant.</p>
+        <canvas id="moneyChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <!-- Architecture + recent -->
+    <section class="bottom-grid">
+      <div class="card">
+        <h2>System architecture</h2>
+        <p class="card-note">The four-layer framework this platform implements.</p>
+        <ol class="arch">
+          <li><span class="arch-n">1</span><div><b>Input Layer</b><span>Campaign design variables — headline, imagery, story, urgency, impact framing.</span></div></li>
+          <li><span class="arch-n">2</span><div><b>Experiment Layer</b><span>Split-testing engine — random 50/50 assignment, sticky per visitor.</span></div></li>
+          <li><span class="arch-n">3</span><div><b>Data Layer</b><span>Tracking &amp; storage — sessions, events and donations in SQLite.</span></div></li>
+          <li><span class="arch-n">4</span><div><b>Analysis Layer</b><span>Evaluation &amp; decision support — metrics, z-test, winner selection.</span></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>Recent donations</h2>
+        <p class="card-note">Live feed across both variants.</p>
+        <ul class="feed" id="feed"></ul>
+      </div>
+    </section>
+
+    <p class="refresh-note">Auto-refreshes every 10s · <button id="refresh-btn">Refresh now</button></p>
+  </main>
+
+  <script src="vendor/chart.umd.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

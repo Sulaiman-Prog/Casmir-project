@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GiveU — Bright Futures Scholarship Fund</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="campaign.css" />
+</head>
+<body>
+  <!-- Experiment badge (for the demo / defense — shows which arm the visitor was randomised into) -->
+  <div id="exp-badge" class="exp-badge" hidden>
+    <span class="exp-dot"></span>
+    <span>Split test live · You were randomly shown <b id="exp-variant">–</b></span>
+    <button id="switch-variant" title="Clear assignment and get re-randomised">Re-roll ↻</button>
+    <a href="dashboard.html" class="exp-link">Dashboard →</a>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">◈</span> GiveU
+    </div>
+    <nav><a href="dashboard.html">Analytics</a></nav>
+  </header>
+
+  <main id="campaign-root" class="campaign-root">
+    <div class="loading">Loading campaign…</div>
+  </main>
+
+  <!-- Donation modal -->
+  <div id="donate-modal" class="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close">×</button>
+      <h2 id="modal-title">Make a donation</h2>
+      <p class="modal-sub" id="modal-sub"></p>
+
+      <div class="amount-grid" id="amount-grid"></div>
+
+      <label class="field">
+        <span>Or enter an amount (₦)</span>
+        <input type="number" id="custom-amount" min="100" step="100" placeholder="e.g. 7500" />
+      </label>
+      <label class="field">
+        <span>Your name (optional)</span>
+        <input type="text" id="donor-name" placeholder="Anonymous" />
+      </label>
+      <label class="field">
+        <span>Message (optional)</span>
+        <input type="text" id="donor-message" placeholder="A word of encouragement…" />
+      </label>
+
+      <button class="btn-primary btn-block" id="submit-donation">Donate <span id="submit-amount"></span></button>
+    </div>
+  </div>
+
+  <!-- Thank-you / success -->
+  <div id="success-modal" class="modal" hidden>
+    <div class="modal-card success">
+      <div class="success-check">✓</div>
+      <h2>Thank you!</h2>
+      <p id="success-text">Your donation has been recorded.</p>
+      <button class="btn-primary btn-block" id="success-close">Done</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>GiveU · A university crowdfunding platform · Built for split-testing emotional visual design.</p>
+  </footer>
+
+  <script src="campaign.js"></script>
+</body>
+</html>

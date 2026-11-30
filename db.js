@@ -2,13 +2,19 @@
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync, copyFileSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataDir = process.env.VERCEL ? '/tmp' : join(__dirname, 'data');
-mkdirSync(dataDir, { recursive: true });
+const localDbPath = join(__dirname, 'data', 'charity.db');
+const dbPath = process.env.VERCEL ? '/tmp/charity.db' : localDbPath;
 
-export const db = new DatabaseSync(join(dataDir, 'charity.db'));
+if (process.env.VERCEL && !existsSync(dbPath) && existsSync(localDbPath)) {
+  copyFileSync(localDbPath, dbPath);
+} else if (!process.env.VERCEL) {
+  mkdirSync(join(__dirname, 'data'), { recursive: true });
+}
+
+export const db = new DatabaseSync(dbPath);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS sessions (
